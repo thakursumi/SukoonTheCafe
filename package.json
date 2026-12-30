@@ -7,8 +7,8 @@
     "dev": "vite --host 127.0.0.1",
     "api": "node --env-file-if-exists=.env --watch server/index.ts",
     "seed": "node --env-file-if-exists=.env server/seed.ts",
-    "check": "tsc --noEmit",
-    "build": "npm run check && vite build",
+    "check": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "build": "npm run check && node ./node_modules/vite/bin/vite.js build",
     "start": "node --env-file-if-exists=.env server/index.ts"
   },
   "dependencies": {
