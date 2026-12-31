@@ -1,0 +1,235 @@
+:root {
+  /* ==========================================================================
+     1. Core Brand Palette — "Slow Living — The Sukoon Experience"
+     ========================================================================== */
+  --palette-cream: #f4e4ca;
+  --palette-cream-light: #faf2e4;
+  --palette-cream-warm: #ebd6b4;
+  --palette-cream-muted: #e4ceac;
+
+  --palette-espresso: #382319;
+  --palette-espresso-deep: #2a1912;
+  --palette-espresso-ink: #2b1a12;
+  --palette-espresso-soft: #483024;
+
+  --palette-latte: #a67350;
+  --palette-latte-light: #c6926c;
+  --palette-latte-text: #7e4f33; /* 5.50:1 on #F4E4CA (WCAG AA) */
+
+  --palette-caramel: #d6b07a;
+  --palette-caramel-soft: #dfc092;
+  --palette-caramel-deep: #b88c52;
+
+  --palette-olive: #73785d;
+  --palette-olive-light: #b7be9e; /* 7.64:1 on #382319 (WCAG AAA) */
+  --palette-olive-text: #4f563d;  /* 6.15:1 on #F4E4CA (WCAG AA) */
+
+  /* Ceramic & illustration harmony tones (for static Cup SVG & gallery art) */
+  --ceramic-base: #d6a780;
+  --ceramic-shade: #a66d48;
+  --ceramic-rim: #efd3b3;
+  --ceramic-glaze: #edc6a1;
+  --surface-gallery: #f4e8d4;
+  --surface-counter: #dac09e;
+
+  /* ==========================================================================
+     2. Semantic Surface, Text & Border Tokens
+     ========================================================================== */
+  --surface-primary: var(--palette-cream);
+  --surface-secondary: var(--palette-cream-warm);
+  --surface-elevated: var(--palette-cream-light);
+  --surface-accent: var(--palette-caramel);
+  --surface-dark: var(--palette-espresso);
+  --surface-dark-deep: var(--palette-espresso-deep);
+  --surface-dark-elevated: var(--palette-espresso-soft);
+  --surface-olive: var(--palette-olive-text);
+
+  --text-primary: var(--palette-espresso-ink);      /* 13.34:1 on cream */
+  --text-secondary: #594235;                        /*  7.45:1 on cream */
+  --text-muted: #6e5343;                            /*  5.63:1 on cream */
+  --text-accent: var(--palette-latte-text);         /*  5.50:1 on cream */
+  --text-olive: var(--palette-olive-text);          /*  6.15:1 on cream */
+  --text-inverse: var(--palette-cream);             /* 11.81:1 on espresso */
+  --text-inverse-muted: var(--palette-cream-muted); /*  9.65:1 on espresso */
+  --text-inverse-accent: var(--palette-caramel);    /*  7.28:1 on espresso */
+
+  --border-subtle: color-mix(in srgb, currentColor 14%, transparent);
+  --border-default: color-mix(in srgb, currentColor 24%, transparent);
+  --border-strong: color-mix(in srgb, currentColor 42%, transparent);
+  --border-accent: color-mix(in srgb, var(--palette-latte) 45%, transparent);
+
+  /* ==========================================================================
+     3. Interactive & Status Tokens (WCAG AA Verified)
+     ========================================================================== */
+  --btn-primary-bg: var(--palette-espresso);
+  --btn-primary-fg: var(--palette-cream);
+  --btn-primary-bg-hover: var(--palette-espresso-soft);
+  --btn-primary-bg-active: var(--palette-espresso-deep);
+
+  --btn-secondary-bg: var(--palette-caramel);
+  --btn-secondary-fg: var(--palette-espresso-ink);
+  --btn-secondary-bg-hover: var(--palette-caramel-soft);
+  --btn-secondary-bg-active: var(--palette-caramel-deep);
+
+  --focus-ring-color: currentColor;
+  --focus-ring-offset: 4px;
+  --focus-ring-width: 2px;
+
+  --state-success-bg: color-mix(in srgb, #2e5a3d 10%, var(--palette-cream-light));
+  --state-success-fg: #2e5a3d; /* 6.35:1 on cream */
+  --state-success-solid: #2e5a3d;
+
+  --state-warning-bg: color-mix(in srgb, #7a4f12 10%, var(--palette-cream-light));
+  --state-warning-fg: #7a4f12; /* 5.68:1 on cream */
+
+  --state-error-bg: color-mix(in srgb, #8f2e24 9%, var(--palette-cream-light));
+  --state-error-fg: #8f2e24;   /* 6.50:1 on cream */
+  --state-error-solid: #8f2e24;
+
+  --state-info-bg: color-mix(in srgb, var(--palette-olive-text) 12%, var(--palette-cream-light));
+  --state-info-fg: var(--palette-olive-text);
+
+  --state-disabled-bg: color-mix(in srgb, var(--palette-espresso) 8%, var(--palette-cream));
+  --state-disabled-fg: color-mix(in srgb, var(--palette-espresso) 55%, var(--palette-cream));
+
+  --overlay-backdrop: color-mix(in srgb, var(--palette-espresso-deep) 78%, transparent);
+  --overlay-photo-scrim: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--palette-espresso-deep) 82%, transparent),
+    color-mix(in srgb, var(--palette-espresso-deep) 10%, transparent) 55%,
+    transparent
+  );
+
+  /* Editorial restrained shadows (tactile paper, never blurred neon/heavy SaaS) */
+  --shadow-paper: 0.35rem 0.4rem 0 color-mix(in srgb, var(--palette-latte) 18%, transparent);
+  --shadow-print: 0 0.25rem 0.75rem color-mix(in srgb, var(--palette-espresso-ink) 14%, transparent);
+  --shadow-popover: 0 0.5rem 1.25rem color-mix(in srgb, var(--palette-espresso-ink) 16%, transparent);
+  --shadow-dialog: 0 1.25rem 3rem color-mix(in srgb, var(--palette-espresso-deep) 34%, transparent);
+
+  /* Backwards-compatible aliases used across existing page styles */
+  --cream: var(--surface-primary);
+  --paper: var(--surface-primary);
+  --tan: var(--palette-caramel);
+  --caramel: var(--palette-latte-text);
+  --ink: var(--text-primary);
+  --coffee: var(--surface-dark);
+  --rule: var(--border-default);
+
+  /* ==========================================================================
+     4. Typography System
+     ========================================================================== */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", sans-serif;
+
+  /* Aliases */
+  --display: var(--font-display);
+  --body: var(--font-body);
+  --devanagari: var(--font-devanagari);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Fluid responsive type scale */
+  --text-hero: clamp(4.8rem, 16vw, min(15.5rem, 32svh));
+  --text-display: clamp(3rem, 6.9vw, 6.5rem);
+  --text-h1: clamp(3.2rem, 8.5vw, 7.5rem);
+  --text-h2: clamp(2.45rem, 5.2vw, 4.75rem);
+  --text-h3: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-h4: clamp(1.35rem, 2.2vw, 1.75rem);
+  --text-h5: 1.15rem;
+  --text-h6: 0.95rem;
+  --text-product: clamp(1.4rem, 2.5vw, 1.9rem);
+  --text-body-lg: clamp(1.0625rem, 1.6vw, 1.25rem);
+  --text-body: 1rem;
+  --text-body-sm: 0.9rem;
+  --text-nav: 0.85rem;
+  --text-button: 0.875rem;
+  --text-caption: 0.8125rem;
+  --text-label: 0.72rem;
+  --text-price: 1.0625rem;
+
+  --leading-hero: 0.78;
+  --leading-display: 0.96;
+  --leading-heading: 1.08;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+
+  --tracking-hero: -0.065em;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-body: 0;
+  --tracking-label: 0.16em;
+  --tracking-brand: 0.22em;
+
+  /* ==========================================================================
+     5. Spacing, Containers & Radii
+     ========================================================================== */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-9: 5.5rem;   /* 88px */
+  --space-10: 7.5rem;  /* 120px */
+
+  --space-section-sm: clamp(2.5rem, 5.5vw, 4.5rem);
+  --space-section-md: clamp(3.5rem, 7.5vw, 6.75rem);
+  --space-section-lg: clamp(4.25rem, 9.5vw, 8.5rem);
+
+  --gutter: clamp(1.25rem, 5.5vw, 5rem);
+  --header: 76px;
+
+  --container-narrow: 42rem;
+  --container-reading: 65ch;
+  --container-default: 82rem;
+  --container-wide: 100rem;
+
+  /* Restrained editorial radii */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-arch: 999px 999px 0 0;
+  --radius-pill: 999px;
+  --radius-card: var(--radius-md);
+
+  /* Touch accessibility floor */
+  --touch-target: 44px;
+
+  /* ==========================================================================
+     6. Layering & Motion Tokens
+     ========================================================================== */
+  --z-base: 1;
+  --z-sticky: 5;
+  --z-header: 10;
+  --z-skip: 12;
+  --z-popover: 20;
+  --z-lightbox: 40;
+  --z-tooltip: 50;
+
+  --duration-instant: 90ms;
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 560ms;
+  --duration-editorial: 780ms;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --stagger-step: 65ms;
+
+  /* Root typography defaults */
+  color: var(--text-primary);
+  background: var(--surface-primary);
+  font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

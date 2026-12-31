@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Sukoon The Cafe — Typography Scale & Editorial Hierarchy
+   Display: Instrument Serif (400 regular / italic)
+   Body/UI: DM Sans (400 regular / 500 medium / 700 bold)
+   Indic Brand Accent: Noto Sans Devanagari (500)
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--text-h1); letter-spacing: var(--tracking-display); }
+h2 { font-size: var(--text-display); letter-spacing: var(--tracking-display); }
+h3 { font-size: var(--text-h3); line-height: var(--leading-heading); }
+h4 { font-size: var(--text-h4); line-height: var(--leading-heading); }
+h5 {
+  font-family: var(--font-body);
+  font-size: var(--text-h5);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: 0;
+}
+h6 {
+  font-family: var(--font-body);
+  font-size: var(--text-h6);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+p { text-wrap: pretty; }
+
+/* Reusable typographic utility classes */
+.t-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-hero);
+  letter-spacing: var(--tracking-hero);
+}
+
+.t-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.t-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.t-product {
+  font-family: var(--font-display);
+  font-size: var(--text-product);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.01em;
+}
+
+.t-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
+  max-width: var(--container-reading);
+}
+
+.t-body {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.t-body-sm {
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+}
+
+.t-nav {
+  font-size: var(--text-nav);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.t-button {
+  font-size: var(--text-button);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.t-caption {
+  font-size: var(--text-caption);
+  line-height: 1.4;
+}
+
+.t-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.t-price {
+  font-family: var(--font-body);
+  font-size: var(--text-price);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.t-italic { font-style: italic; }
+
+.t-devanagari {
+  font-family: var(--font-devanagari);
+  font-weight: var(--weight-medium);
+}

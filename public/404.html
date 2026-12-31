@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4e4ca" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" href="/media/emblem.webp" type="image/webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" />
+    <title>Page unavailable | Sukoon The Cafe</title>
+    <style>
+      :root {
+        --cream: #f4e4ca;
+        --espresso: #382319;
+        --rule: rgba(56, 35, 25, 0.25);
+        --body: "DM Sans", system-ui, sans-serif;
+        --display: "Instrument Serif", Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.25rem;
+        background-color: var(--cream);
+        background-image: url('/media/grain.svg');
+        color: var(--espresso);
+        font: 400 1rem/1.55 var(--body);
+        text-align: center;
+      }
+      .card { max-width: 34rem; }
+      .emblem {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 1.25rem;
+        border-radius: 50%;
+        display: block;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font: 400 clamp(2.8rem, 8vw, 4.5rem)/0.98 var(--display);
+        letter-spacing: -0.03em;
+      }
+      p { margin: 0 0 1.75rem; }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        justify-content: center;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.5rem 1.1rem;
+        color: inherit;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+      }
+      a.primary {
+        background: var(--espresso);
+        color: var(--cream);
+        border-color: var(--espresso);
+      }
+      a:focus-visible { outline: 2px solid var(--espresso); outline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="emblem" src="/media/emblem.webp" width="64" height="64" alt="Sukoon The Cafe" />
+      <h1>Page unavailable</h1>
+      <p>The page you requested could not be found. Head back to Sukoon or explore our menu and cafés across Chhattisgarh.</p>
+      <nav aria-label="Recovery navigation">
+        <a class="primary" href="/">Back to Sukoon</a>
+        <a href="/menu/">Menu</a>
+        <a href="/locate-us/">Find a Café</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </main>
+  </body>
+</html>

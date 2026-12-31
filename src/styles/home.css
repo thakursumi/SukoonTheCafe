@@ -1,0 +1,1380 @@
+/* ==========================================================================
+   Sukoon The Cafe — Phase 05 Editorial Homepage System
+   "Slow Living — The Sukoon Experience"
+   Zero hardcoded colors, AA/AAA contrast, mobile-first intentional layouts.
+   ========================================================================== */
+
+/* ---------- Shared Section Foundations ---------- */
+.home-band {
+  position: relative;
+  padding-block: clamp(3.75rem, 8vw, 7rem);
+  overflow-x: clip;
+  scroll-margin-top: var(--header);
+}
+
+.home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--palette-latte-text);
+  margin-bottom: 0.85rem;
+}
+
+.home-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.home-eyebrow--inverse {
+  color: var(--palette-caramel);
+}
+
+/* High contrast on caramel sand surfaces */
+.surface-sand .home-eyebrow,
+.surface-sand .home-gallery__desc,
+.surface-sand .home-polaroid__index {
+  color: var(--palette-espresso-ink);
+}
+
+.home-section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 5vw, 4.45rem);
+  font-weight: var(--weight-regular);
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  color: var(--text-primary);
+}
+
+.home-section-title em {
+  font-style: italic;
+  color: var(--palette-latte-text);
+}
+
+.home-section-title--inverse {
+  color: var(--text-inverse);
+}
+
+.home-section-title--inverse em {
+  color: var(--palette-caramel);
+}
+
+.home-link--inverse {
+  color: var(--palette-caramel);
+}
+
+.home-link--inverse:hover {
+  color: var(--palette-cream);
+}
+
+/* Fallback frame for Photo component when image fails to load */
+.photo-frame--fallback {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  padding: var(--space-4);
+  text-align: center;
+  background: color-mix(in srgb, var(--palette-caramel) 24%, var(--surface-elevated));
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   02. Editorial Brand Introduction (#story)
+   ========================================================================== */
+.home-intro {
+  isolation: isolate;
+  padding-top: clamp(3.5rem, 7vw, 6.25rem);
+}
+
+.home-intro__watermark {
+  right: -60px;
+  top: 2.5rem;
+  color: var(--palette-caramel);
+  opacity: 0.08;
+}
+
+.home-intro__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+}
+
+.home-intro__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 6vw, 5.4rem);
+  font-weight: var(--weight-regular);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--text-inverse);
+}
+
+.home-intro__title em {
+  font-style: italic;
+  color: var(--palette-caramel);
+}
+
+.home-intro__lead {
+  margin: 1.75rem 0 0;
+  max-width: 42ch;
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  line-height: 1.62;
+  color: var(--text-inverse);
+}
+
+.home-intro__note {
+  margin: 1.1rem 0 0;
+  max-width: 44ch;
+  font-size: var(--text-body-sm);
+  color: var(--text-inverse-muted);
+}
+
+.home-intro__actions {
+  margin-top: 1.6rem;
+}
+
+.home-intro__media {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 27rem);
+}
+
+.home-intro__arch {
+  aspect-ratio: 3 / 4;
+  border-color: color-mix(in srgb, var(--palette-caramel) 42%, transparent);
+  background: var(--surface-dark-elevated);
+}
+
+.home-intro__arch .photo-frame,
+.home-intro__arch .photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-intro__caption {
+  margin-top: 0.8rem;
+  text-align: center;
+  color: var(--text-inverse-muted);
+}
+
+/* ==========================================================================
+   03. Signature Food & Beverages (Scroll-Snap Carousel)
+   ========================================================================== */
+.home-signatures__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.home-signatures__header-side {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-3);
+}
+
+.home-sig-track {
+  display: flex;
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(var(--gutter), calc((100% - var(--container-default)) / 2 + var(--gutter)));
+  padding-inline: max(var(--gutter), calc((100% - var(--container-default)) / 2 + var(--gutter)));
+  padding-bottom: 0.75rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.home-sig-track:focus-visible {
+  outline: var(--focus-ring-width) solid var(--palette-espresso);
+  outline-offset: -2px;
+}
+
+.home-sig-track::-webkit-scrollbar {
+  display: none;
+}
+
+.home-sig-card {
+  flex: 0 0 clamp(16.5rem, 24vw, 20.5rem);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-default);
+  background: var(--surface-elevated);
+  transition:
+    transform var(--duration-base) var(--ease-editorial),
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-sig-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: var(--palette-espresso);
+    box-shadow: var(--shadow-print);
+  }
+}
+
+.home-sig-card__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--surface-secondary);
+  text-decoration: none;
+}
+
+.home-sig-card__media picture,
+.home-sig-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Honest, art-directed editorial plates for items awaiting HD food photography */
+.home-sig-plate {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-5);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.home-sig-plate__frame {
+  width: 100%;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: var(--radius-arch);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.home-sig-plate__mark {
+  opacity: 0.85;
+}
+
+.home-sig-plate__note {
+  opacity: 0.72;
+  font-size: 0.65rem;
+}
+
+.home-sig-plate--cocoa {
+  background: var(--palette-espresso);
+  color: var(--palette-cream);
+}
+
+.home-sig-plate--pizza {
+  background: color-mix(in srgb, var(--palette-latte) 20%, var(--palette-cream));
+  color: var(--palette-espresso-ink);
+}
+
+.home-sig-plate--waffle {
+  background: color-mix(in srgb, var(--palette-caramel) 42%, var(--palette-cream));
+  color: var(--palette-espresso-ink);
+}
+
+.home-sig-plate--pasta {
+  background: color-mix(in srgb, var(--palette-olive) 18%, var(--palette-cream));
+  color: var(--palette-espresso-ink);
+}
+
+.home-sig-plate--dessert {
+  background: var(--palette-cream-warm);
+  color: var(--palette-latte-text);
+}
+
+.home-sig-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.home-sig-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.home-sig-card__category {
+  color: var(--palette-latte-text);
+}
+
+.home-sig-card__price {
+  color: var(--text-primary);
+}
+
+.home-sig-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  font-weight: var(--weight-regular);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.home-sig-card__title a {
+  text-decoration: none;
+}
+
+.home-sig-card__title a:hover {
+  text-decoration: underline;
+}
+
+.home-sig-card__desc {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.home-sig-card__cta {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  color: var(--text-primary);
+  font-weight: var(--weight-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.home-signatures__footnote {
+  margin-top: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   04. Find Your Sukoon Experience Mosaic
+   ========================================================================== */
+.home-moments__header {
+  max-width: 44rem;
+  margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.home-moments__lead {
+  margin: 1rem 0 0;
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  max-width: 42ch;
+}
+
+.home-moments__mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(15.5rem, 19vw);
+  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+}
+
+.home-moment-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: var(--palette-espresso);
+  color: var(--palette-cream);
+}
+
+.home-moment-card:nth-child(1) { grid-column: span 5; grid-row: span 2; }
+.home-moment-card:nth-child(2) { grid-column: span 4; }
+.home-moment-card:nth-child(3) { grid-column: span 3; }
+.home-moment-card:nth-child(4) { grid-column: span 3; }
+.home-moment-card:nth-child(5) { grid-column: span 4; }
+
+.home-moment-card__picture {
+  position: absolute;
+  inset: 0;
+}
+
+.home-moment-card__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-moment-card--editorial {
+  background: var(--palette-espresso);
+  border: 1px solid color-mix(in srgb, var(--palette-caramel) 28%, transparent);
+}
+
+.home-moment-card__ring {
+  right: -28px;
+  top: -28px;
+  color: var(--palette-caramel);
+  opacity: 0.16;
+}
+
+.home-moment-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--palette-espresso-deep) 95%, transparent) 0%,
+    color-mix(in srgb, var(--palette-espresso-deep) 78%, transparent) 44%,
+    color-mix(in srgb, var(--palette-espresso-deep) 18%, transparent) 74%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.home-moment-card__overlay {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.home-moment-card__index {
+  color: var(--palette-cream-light);
+  opacity: 0.9;
+  font-size: 0.68rem;
+}
+
+.home-moment-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: var(--weight-regular);
+  line-height: 1.05;
+  color: var(--palette-cream);
+}
+
+.home-moment-card__note {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  line-height: 1.45;
+  color: var(--palette-cream-muted);
+  max-width: 30ch;
+}
+
+/* ==========================================================================
+   05. Coffee Craftsmanship Storytelling
+   ========================================================================== */
+.home-craft {
+  --craft-progress: 0;
+}
+
+.home-craft__header {
+  max-width: 44rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.home-craft__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2.25rem, 6vw, 5.5rem);
+}
+
+.home-craft__visual {
+  width: min(100%, 28rem);
+  justify-self: center;
+}
+
+.home-craft__arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-color: color-mix(in srgb, var(--palette-caramel) 42%, transparent);
+  background: var(--surface-dark-elevated);
+}
+
+.home-craft__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--duration-slow) var(--ease-editorial),
+    transform var(--duration-editorial) var(--ease-editorial);
+}
+
+.home-craft__slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.home-craft__slide--zoom.is-active img {
+  transform: scale(1.42);
+  transform-origin: 36% 84%;
+}
+
+.home-craft__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-editorial) var(--ease-editorial);
+}
+
+.home-craft__steam {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  color: var(--palette-cream);
+  opacity: 0.72;
+  animation: home-gentle-float 5.2s ease-in-out infinite;
+}
+
+@keyframes home-gentle-float {
+  0%, 100% { transform: translate3d(0, 2px, 0); opacity: 0.55; }
+  50% { transform: translate3d(0, -4px, 0); opacity: 0.88; }
+}
+
+.home-craft__caption {
+  margin-top: 0.8rem;
+  text-align: center;
+  color: var(--text-inverse-muted);
+}
+
+.home-craft__steps {
+  position: relative;
+  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.home-craft__progress-track {
+  position: absolute;
+  left: 0;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--palette-cream) 16%, transparent);
+  overflow: hidden;
+}
+
+.home-craft__progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--palette-caramel);
+  transform-origin: top center;
+  transform: scaleY(var(--craft-progress));
+  transition: transform 420ms var(--ease-editorial);
+}
+
+.home-craft__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.home-craft__item {
+  border-top: 1px solid color-mix(in srgb, var(--palette-cream) 14%, transparent);
+}
+
+.home-craft__item:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--palette-cream) 14%, transparent);
+}
+
+.home-craft__trigger {
+  width: 100%;
+  scroll-margin-top: calc(var(--header) + 1.5rem);
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: start;
+  gap: var(--space-4);
+  padding: clamp(1.1rem, 2.2vw, 1.55rem) 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-inverse-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    padding-left var(--duration-base) var(--ease-editorial);
+}
+
+.home-craft__trigger:hover,
+.home-craft__item.is-active .home-craft__trigger {
+  color: var(--palette-cream);
+  padding-left: 1rem;
+}
+
+.home-craft__item.is-active .home-craft__trigger {
+  background: color-mix(in srgb, var(--palette-caramel) 10%, transparent);
+}
+
+.home-craft__num {
+  padding-top: 0.45rem;
+  color: var(--palette-caramel);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-craft__item-copy {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.home-craft__item-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  line-height: 1.04;
+}
+
+.home-craft__item-detail {
+  font-size: var(--text-body-sm);
+  line-height: 1.55;
+  max-width: 44ch;
+  color: var(--text-inverse-muted);
+}
+
+/* ==========================================================================
+   06. Interactive Menu Discovery Spread
+   ========================================================================== */
+.home-menu__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.home-menu__categories {
+  margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.home-menu__cat {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4rem;
+  padding-block: 0.9rem;
+  border: 0;
+  border-top: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.home-menu__cat-index {
+  color: var(--palette-latte-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-menu__cat-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  line-height: 1;
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.home-menu__cat-arrow {
+  transition: transform var(--duration-base) var(--ease-editorial), opacity var(--duration-fast) ease;
+  opacity: 0.45;
+}
+
+.home-menu__cat:hover,
+.home-menu__cat.is-selected {
+  color: var(--text-primary);
+}
+
+.home-menu__cat.is-selected .home-menu__cat-label {
+  font-style: italic;
+  transform: translate3d(0.25rem, 0, 0);
+}
+
+.home-menu__cat.is-selected .home-menu__cat-arrow {
+  opacity: 1;
+  transform: translate3d(0.25rem, 0, 0);
+}
+
+.home-menu__summary {
+  margin: 1.5rem 0 0;
+  max-width: 44ch;
+  color: var(--text-secondary);
+}
+
+.home-menu__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-menu__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: 1.75rem;
+}
+
+.home-menu__pdf-link {
+  color: var(--text-secondary);
+  font-size: var(--text-body-sm);
+}
+
+.home-menu__caption {
+  margin-top: 0.75rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.home-menu__right {
+  width: min(100%, 28rem);
+  justify-self: center;
+}
+
+.home-menu__arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--surface-secondary);
+}
+
+.home-menu__panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity var(--duration-slow) var(--ease-editorial),
+    transform var(--duration-editorial) var(--ease-editorial);
+}
+
+.home-menu__panel.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.home-menu__panel picture,
+.home-menu__panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-menu__editorial-card {
+  width: 100%;
+  height: 100%;
+  padding: clamp(2rem, 5vw, 3.25rem);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.home-menu__editorial-card--kitchen {
+  background: color-mix(in srgb, var(--palette-caramel) 28%, var(--palette-cream-light));
+  color: var(--palette-espresso-ink);
+}
+
+.home-menu__editorial-card--sweet {
+  background: var(--palette-espresso);
+  color: var(--palette-cream);
+}
+
+.home-menu__editorial-mark {
+  opacity: 0.85;
+}
+
+.home-menu__editorial-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+.home-menu__editorial-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 22rem;
+}
+
+.home-menu__editorial-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  font-size: var(--text-caption);
+  white-space: nowrap;
+}
+
+.home-menu__editorial-note {
+  margin-top: 0.5rem;
+  opacity: 0.72;
+  font-size: 0.66rem;
+}
+
+/* ==========================================================================
+   07. Immersive Café Gallery Preview (Polaroid Editorial Mosaic)
+   ========================================================================== */
+.home-gallery {
+  color: var(--palette-espresso-ink);
+}
+
+.home-gallery__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.home-gallery__header-cta {
+  max-width: 26rem;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.home-gallery__desc {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.home-gallery__mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.4vw, 2rem);
+}
+
+.home-polaroid {
+  margin: 0;
+  background: var(--palette-cream-light);
+  border: 1px solid color-mix(in srgb, var(--palette-espresso) 16%, transparent);
+  padding: 0.7rem 0.7rem 1.05rem;
+  box-shadow: var(--shadow-print);
+  transition: transform var(--duration-base) var(--ease-editorial), box-shadow var(--duration-base) var(--ease-editorial);
+}
+
+.home-polaroid--1 { transform: rotate(-1.6deg) translateY(0.25rem); }
+.home-polaroid--2 { transform: rotate(1.2deg) translateY(1.6rem); }
+.home-polaroid--3 { transform: rotate(-0.9deg) translateY(0); }
+.home-polaroid--4 { transform: rotate(1.8deg) translateY(1.25rem); }
+
+@media (hover: hover) and (pointer: fine) {
+  .home-polaroid:hover {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: var(--shadow-popover);
+  }
+}
+
+.home-polaroid__link {
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.home-polaroid .photo-frame img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.home-polaroid__caption {
+  margin-top: 0.8rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-caption);
+  color: var(--palette-espresso-ink);
+}
+
+.home-polaroid__index {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.66rem;
+}
+
+/* ==========================================================================
+   08. Our Story Preview
+   ========================================================================== */
+.home-story__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2.25rem, 6vw, 5.5rem);
+}
+
+.home-story__media {
+  margin: 0;
+}
+
+.home-story__frame {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: var(--surface-secondary);
+  box-shadow: var(--shadow-paper);
+}
+
+.home-story__frame img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.home-story__caption {
+  margin-top: 0.65rem;
+  color: var(--text-muted);
+}
+
+.home-story__lead {
+  margin: 1.25rem 0 0;
+  color: var(--text-secondary);
+}
+
+.home-story__quote {
+  margin: 1.4rem 0 0;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--palette-latte);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.home-story__divider {
+  margin-block: 1.5rem 0.75rem;
+}
+
+/* ==========================================================================
+   09. Multi-Outlet Discovery Cards (Dark Espresso)
+   ========================================================================== */
+.home-outlets__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.home-outlets__lead-col {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.home-outlets__lead {
+  margin: 0;
+  color: var(--text-inverse-muted);
+  max-width: 44ch;
+}
+
+.home-outlets__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.home-outlet-card {
+  border: 1px solid color-mix(in srgb, var(--palette-cream) 20%, transparent);
+  background: var(--surface-dark-elevated);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--duration-fast) ease, transform var(--duration-base) var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-outlet-card:hover {
+    border-color: var(--palette-caramel);
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.home-outlet-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.home-outlet-card__index {
+  color: var(--palette-caramel);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-outlet-card__coords {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-inverse-muted);
+}
+
+.home-outlet-card__city {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  color: var(--palette-cream);
+}
+
+.home-outlet-card__city-link {
+  text-decoration: none;
+}
+
+.home-outlet-card__city-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--palette-caramel);
+}
+
+.home-outlet-card__meta {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--palette-cream);
+}
+
+.home-outlet-card__pending {
+  margin: 0;
+  color: var(--text-inverse-muted);
+}
+
+.home-outlet-card__map {
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  border: 1px solid color-mix(in srgb, var(--palette-cream) 18%, transparent);
+}
+
+.home-outlet-card__map iframe {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border: 0;
+}
+
+.home-outlet-card__actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--palette-cream) 14%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.35rem;
+}
+
+.home-outlet-card__action {
+  color: var(--palette-caramel);
+  font-size: var(--text-body-sm);
+}
+
+.home-outlet-card__action:hover {
+  color: var(--palette-cream);
+}
+
+.home-outlet-card__map-toggle {
+  margin-left: auto;
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--palette-cream);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ==========================================================================
+   10. Instagram & Community
+   ========================================================================== */
+.home-community__header {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.home-community__lead {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 42ch;
+}
+
+.home-community__strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.5vw, 1.1rem);
+}
+
+.home-community__tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: var(--surface-secondary);
+  text-decoration: none;
+}
+
+.home-community__tile .photo-frame img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.home-community__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.7rem 0.9rem;
+  background: linear-gradient(to top, color-mix(in srgb, var(--palette-espresso-deep) 86%, transparent), transparent);
+  color: var(--palette-cream);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity var(--duration-base) var(--ease-editorial), transform var(--duration-base) var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-community__tile:hover .home-community__overlay,
+  .home-community__tile:focus-visible .home-community__overlay {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   11. Final Conversion CTA
+   ========================================================================== */
+.home-closing__inner {
+  max-width: 48rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.home-closing__visual {
+  display: grid;
+  justify-items: center;
+}
+
+.home-closing__steam {
+  margin-bottom: -0.65rem;
+  color: var(--palette-latte-text);
+  animation: home-gentle-float 4.8s ease-in-out infinite;
+}
+
+.home-closing__cup {
+  width: clamp(7.5rem, 17vw, 11.5rem);
+}
+
+.home-closing__copy {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.home-closing__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 6.2vw, 5.4rem);
+  font-weight: var(--weight-regular);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.home-closing__title em {
+  font-style: italic;
+  color: var(--palette-latte-text);
+}
+
+.home-closing__lead {
+  margin: 0;
+  max-width: 38ch;
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+}
+
+.home-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: 0.75rem;
+}
+
+.home-closing__sprig {
+  margin-top: 0.75rem;
+  color: var(--palette-olive-text);
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   Responsive Layouts (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .home-moments__mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(15rem, 32vw);
+  }
+
+  .home-moment-card:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .home-moment-card:nth-child(2),
+  .home-moment-card:nth-child(3),
+  .home-moment-card:nth-child(4),
+  .home-moment-card:nth-child(5) { grid-column: span 1; }
+
+  .home-gallery__mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-polaroid--2,
+  .home-polaroid--4 {
+    transform: rotate(1deg) translateY(0.75rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .home-intro__grid,
+  .home-craft__grid,
+  .home-menu__grid,
+  .home-story__grid,
+  .home-outlets__header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  .home-intro__media {
+    max-width: 24rem;
+  }
+
+  .home-signatures__header-side {
+    justify-items: start;
+  }
+
+  .home-menu__right {
+    max-width: 24rem;
+  }
+
+  .home-story__media {
+    order: 1;
+  }
+
+  .home-story__copy {
+    order: 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-band {
+    padding-block: clamp(3rem, 10vw, 4.25rem);
+  }
+
+  .home-outlets__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-community__strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-community__overlay {
+    opacity: 1;
+    transform: none;
+  }
+
+  .home-sig-card {
+    flex-basis: min(80vw, 18.5rem);
+  }
+
+  .home-outlet-card__map-toggle {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .home-moments__mosaic {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(15.5rem, 66vw);
+  }
+
+  .home-moment-card:nth-child(1),
+  .home-moment-card:nth-child(2),
+  .home-moment-card:nth-child(3),
+  .home-moment-card:nth-child(4),
+  .home-moment-card:nth-child(5) {
+    grid-column: span 1;
+  }
+
+  .home-gallery__mosaic {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .home-polaroid--1,
+  .home-polaroid--2,
+  .home-polaroid--3,
+  .home-polaroid--4 {
+    transform: none;
+  }
+
+  .home-craft__steps {
+    padding-left: 1rem;
+  }
+
+  .home-craft__trigger {
+    grid-template-columns: 2rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .home-closing__actions {
+    width: 100%;
+  }
+
+  .home-closing__actions .sk-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- Reduced Motion Compliance ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .home-craft__steam,
+  .home-closing__steam {
+    animation: none !important;
+  }
+
+  .home-craft__progress-fill {
+    transform: scaleY(1) !important;
+  }
+
+  .home-sig-card,
+  .home-polaroid,
+  .home-outlet-card,
+  .home-craft__slide,
+  .home-menu__panel,
+  .home-menu__cat-label,
+  .home-menu__cat-arrow,
+  .home-community__overlay {
+    transition: none !important;
+    transform: none !important;
+  }
+}

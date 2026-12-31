@@ -1,0 +1,708 @@
+/* ==========================================================================
+   Sukoon The Cafe — Phase 08 Our Story Editorial Experience (/about/)
+   Alternating warm monograph rhythm, Devanagari feature, scroll-linked
+   moka-pot motif, real outlet collage, zero hardcoded colors.
+   ========================================================================== */
+
+.st-page {
+  overflow-x: clip;
+}
+
+#meaning-of-sukoon:focus {
+  outline: none;
+}
+
+.st-band {
+  position: relative;
+  padding-block: clamp(3.75rem, 8vw, 7rem);
+  overflow-x: clip;
+  scroll-margin-top: var(--header);
+}
+
+.st-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--palette-latte-text);
+  margin-bottom: 0.85rem;
+}
+
+.st-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.st-eyebrow--inverse {
+  color: var(--palette-caramel);
+}
+
+.surface-sand .st-eyebrow {
+  color: var(--palette-espresso-ink);
+}
+
+.st-section-head {
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.st-section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.35rem);
+  font-weight: var(--weight-regular);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.st-section-title--inverse {
+  color: var(--text-inverse);
+}
+
+.st-btn-outline {
+  border-color: var(--palette-espresso);
+}
+
+/* ---------- 01. Story Hero ---------- */
+.st-hero {
+  padding-block: clamp(2rem, 5vw, 4.25rem) clamp(3.25rem, 7vw, 5.5rem);
+}
+
+.st-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+}
+
+.st-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.8vw, 6.1rem);
+  font-weight: var(--weight-regular);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+.st-hero__title em {
+  font-style: italic;
+  color: var(--palette-latte-text);
+}
+
+.st-hero__lead {
+  margin: 1.35rem 0 0;
+  max-width: 40ch;
+  font-size: var(--text-body-lg);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.st-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  margin-top: 1.65rem;
+}
+
+.st-hero__media {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 27rem);
+}
+
+.st-hero__arch {
+  aspect-ratio: 3 / 4;
+}
+
+.st-hero__arch picture,
+.st-hero__arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-hero__caption {
+  margin-top: 0.7rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------- 02. Meaning of Sukoon ---------- */
+.st-meaning {
+  isolation: isolate;
+}
+
+.st-meaning__watermark {
+  right: -70px;
+  top: -40px;
+  color: var(--palette-caramel);
+  opacity: 0.08;
+}
+
+.st-meaning__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+}
+
+.st-meaning__word-wrap {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  border-left: 1px solid color-mix(in srgb, var(--palette-caramel) 45%, transparent);
+  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.st-meaning__devanagari {
+  margin: 0;
+  font-size: clamp(4.2rem, 11vw, 8.2rem);
+  line-height: 1.05;
+  color: var(--palette-caramel);
+}
+
+.st-meaning__translit {
+  margin: 0;
+  color: var(--text-inverse-muted);
+  text-transform: lowercase;
+  letter-spacing: 0.22em;
+}
+
+.st-meaning__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  color: var(--palette-cream);
+}
+
+.st-meaning__body {
+  margin: 1.35rem 0 0;
+  max-width: 48ch;
+  font-size: var(--text-body-lg);
+  line-height: 1.62;
+  color: var(--palette-cream);
+}
+
+.st-meaning__body--muted {
+  color: var(--text-inverse-muted);
+  font-size: var(--text-body);
+}
+
+/* ---------- 03. Brand Philosophy Alternating Spreads ---------- */
+.st-chapters {
+  display: grid;
+  gap: clamp(3rem, 7vw, 5.75rem);
+}
+
+.st-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+}
+
+.st-chapter--reverse .st-chapter__copy {
+  order: 2;
+}
+
+.st-chapter--reverse .st-chapter__media {
+  order: 1;
+}
+
+.st-chapter__num {
+  color: var(--palette-latte-text);
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+.st-chapter__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: var(--weight-regular);
+  line-height: 1.04;
+  color: var(--text-primary);
+}
+
+.st-chapter__text {
+  margin: 1rem 0 0;
+  max-width: 42ch;
+  font-size: var(--text-body-lg);
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.st-chapter__media {
+  margin: 0;
+  justify-self: center;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.st-chapter__frame {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: var(--surface-secondary);
+  box-shadow: var(--shadow-paper);
+}
+
+.st-chapter__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.st-chapter__frame--portrait img {
+  aspect-ratio: 4 / 5;
+}
+
+.st-chapter__media figcaption {
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+}
+
+/* ---------- 04. Coffee & Craftsmanship (Scroll-Linked Pour Motif) ---------- */
+.st-craft {
+  --st-pour: 0.35;
+}
+
+.st-craft__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.st-craft__motif {
+  position: relative;
+  width: 11rem;
+  height: 15.5rem;
+  justify-self: center;
+  margin-inline: auto;
+}
+
+.st-craft__pot {
+  position: absolute;
+  top: 0;
+  left: 3.8rem;
+  width: 6.4rem;
+}
+
+.st-craft__pot svg {
+  width: 100%;
+  transform: rotate(calc(-18deg * var(--st-pour)));
+  transform-origin: 11% 23.6%;
+}
+
+.st-craft__stream {
+  position: absolute;
+  left: 4.5rem;
+  top: 1.66rem;
+  width: calc(2.5px + 4.5px * var(--st-pour));
+  height: 9.52rem;
+  background: var(--palette-espresso);
+  border-radius: 999px;
+  transform-origin: top center;
+  transform: translateX(-50%) scaleY(calc(0.45 + var(--st-pour) * 0.55));
+  opacity: calc(0.45 + var(--st-pour) * 0.55);
+}
+
+.st-craft__cup {
+  position: absolute;
+  bottom: 0;
+  left: 0.1rem;
+  width: 9.8rem;
+}
+
+.st-craft__lead {
+  margin: 1.1rem 0 0;
+  max-width: 48ch;
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+}
+
+.st-craft__pair {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2.2vw, 1.5rem);
+  max-width: 34rem;
+}
+
+.st-craft__photo {
+  margin: 0;
+}
+
+.st-craft__photo picture,
+.st-craft__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--border-default);
+}
+
+.st-craft__photo figcaption {
+  margin-top: 0.45rem;
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.st-craft__note {
+  margin: 0.6rem 0 0;
+  color: var(--text-muted);
+}
+
+/* ---------- 05. Food & Comfort ---------- */
+.st-food__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2rem, 4.5vw, 3rem);
+}
+
+.st-food__head-cta {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.st-food__note {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 42ch;
+}
+
+.st-food__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 2vw, 1.4rem);
+}
+
+.st-food__card {
+  margin: 0;
+  border: 1px solid var(--border-default);
+  background: var(--surface-elevated);
+  padding: 0.45rem;
+  box-shadow: var(--shadow-paper);
+}
+
+.st-food__card a {
+  display: block;
+  overflow: hidden;
+}
+
+.st-food__card picture,
+.st-food__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.st-food__caption {
+  margin-top: 0.55rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.st-food__disclaimer {
+  margin: 0.9rem 0 0;
+  color: var(--text-muted);
+}
+
+/* ---------- 06. Moments at Sukoon ---------- */
+.st-moments__grid {
+  margin-top: clamp(2rem, 4.5vw, 3.25rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.st-moment {
+  border-top: 1px solid var(--palette-espresso);
+  padding-top: 1.15rem;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.st-moment__num {
+  color: var(--palette-latte-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-moment__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: var(--weight-regular);
+  line-height: 1.08;
+}
+
+.st-moment__body {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* ---------- 07. Authentic Atmosphere Collage ---------- */
+.st-atmosphere {
+  color: var(--palette-espresso-ink);
+}
+
+.st-atmosphere__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.st-atmosphere__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.85rem, 2vw, 1.5rem);
+}
+
+.st-atmosphere__card {
+  margin: 0;
+  background: var(--palette-cream-light);
+  padding: 0.55rem 0.55rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--palette-espresso) 16%, transparent);
+  box-shadow: var(--shadow-print);
+}
+
+.st-atmosphere__card--2,
+.st-atmosphere__card--4 {
+  margin-top: clamp(0rem, 2vw, 1.5rem);
+}
+
+.st-atmosphere__card a {
+  display: block;
+  overflow: hidden;
+}
+
+.st-atmosphere__card picture,
+.st-atmosphere__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.st-atmosphere__card figcaption {
+  margin-top: 0.6rem;
+  color: var(--palette-espresso-ink);
+}
+
+/* ---------- 08. Growing Presence ---------- */
+.st-presence__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.st-presence__intro {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.st-presence__lead {
+  margin: 0;
+  color: var(--text-inverse-muted);
+  max-width: 42ch;
+}
+
+.st-presence__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--palette-cream) 20%, transparent);
+}
+
+.st-presence__row {
+  border-top: 1px solid color-mix(in srgb, var(--palette-cream) 20%, transparent);
+  padding-block: clamp(1rem, 2.2vw, 1.4rem);
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem 1.15rem;
+}
+
+.st-presence__num {
+  color: var(--palette-caramel);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-presence__city {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1;
+  color: var(--palette-cream);
+  text-decoration: none;
+}
+
+.st-presence__city:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--palette-caramel);
+}
+
+.st-presence__meta {
+  margin: 0.3rem 0 0;
+  color: var(--text-inverse-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-presence__dir {
+  color: var(--palette-caramel);
+  font-size: var(--text-body-sm);
+}
+
+.st-presence__dir:hover {
+  color: var(--palette-cream);
+}
+
+/* ---------- 09. Final Closing Statement ---------- */
+.st-closing__inner {
+  max-width: 50rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+}
+
+.st-closing__mark {
+  color: var(--palette-latte-text);
+}
+
+.st-closing__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.4vw, 5.5rem);
+  font-weight: var(--weight-regular);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.st-closing__quote em {
+  font-style: italic;
+  color: var(--palette-latte-text);
+}
+
+.st-closing__sub {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+}
+
+.st-closing__divider {
+  max-width: 22rem;
+  margin-block: 0.65rem 0.25rem;
+}
+
+.st-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.st-closing__sprig {
+  margin-top: 0.65rem;
+  color: var(--palette-olive-text);
+  opacity: 0.72;
+}
+
+/* ---------- Responsive Art Direction ---------- */
+@media (max-width: 1024px) {
+  .st-food__grid,
+  .st-moments__grid,
+  .st-atmosphere__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .st-atmosphere__card--2,
+  .st-atmosphere__card--4 {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .st-hero__grid,
+  .st-meaning__grid,
+  .st-chapter,
+  .st-craft__grid,
+  .st-food__head,
+  .st-presence__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 2.75rem);
+  }
+
+  .st-chapter--reverse .st-chapter__copy { order: 1; }
+  .st-chapter--reverse .st-chapter__media { order: 2; }
+
+  .st-hero__media {
+    max-width: 22rem;
+  }
+
+  .st-craft__motif {
+    transform: scale(0.9);
+  }
+}
+
+@media (max-width: 540px) {
+  .st-band {
+    padding-block: clamp(2.85rem, 9vw, 3.75rem);
+  }
+
+  .st-moments__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .st-presence__row {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+  }
+
+  .st-presence__dir {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .st-closing__actions {
+    width: 100%;
+  }
+
+  .st-closing__actions .sk-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-craft__pot svg {
+    transform: none !important;
+  }
+  .st-craft__stream {
+    transform: translateX(-50%) scaleY(1) !important;
+    opacity: 0.9 !important;
+  }
+}

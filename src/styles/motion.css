@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Sukoon The Cafe — Global Motion Presets (GPU-composited, reduced-motion safe)
+   Only animate transform, opacity, and clip-path to avoid layout shifts.
+   ========================================================================== */
+
+@keyframes sk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sk-rise-in {
+  from { opacity: 0; transform: translate3d(0, 1.25rem, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes sk-curtain-in {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes sk-drawer-in {
+  from { opacity: 0; transform: translate3d(0, -0.5rem, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes sk-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sk-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes sk-page-enter {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Route entrance */
+.motion-page {
+  animation: sk-page-enter var(--duration-base) var(--ease-editorial) both;
+}
+
+/* Scroll-triggered reveal primitives (paired with useReveal hook) */
+.motion-fade {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-editorial);
+}
+.motion-fade.is-visible { opacity: 1; }
+
+.motion-rise {
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+  transition:
+    opacity var(--duration-slow) var(--ease-editorial),
+    transform var(--duration-slow) var(--ease-editorial);
+  transition-delay: calc(var(--stagger-index, 0) * var(--stagger-step));
+}
+.motion-rise.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.motion-curtain {
+  opacity: 0.01;
+  clip-path: inset(0 0 14% 0);
+  transition:
+    opacity var(--duration-editorial) var(--ease-editorial),
+    clip-path var(--duration-editorial) var(--ease-editorial);
+}
+.motion-curtain.is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+/* Masked editorial text reveal (prevents descender clipping) */
+.motion-text-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: top;
+}
+
+.motion-text-line {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 68%, 0);
+  transition:
+    opacity var(--duration-editorial) var(--ease-editorial),
+    transform var(--duration-editorial) var(--ease-editorial);
+}
+
+.motion-text-line.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Curtain-masked editorial image reveal with subtle scale settle */
+.motion-image-reveal {
+  overflow: hidden;
+  clip-path: inset(0 0 8% 0);
+  opacity: 0.01;
+  transition:
+    opacity var(--duration-editorial) var(--ease-editorial),
+    clip-path var(--duration-editorial) var(--ease-editorial);
+}
+
+.motion-image-reveal img {
+  transform: scale(1.045);
+  transition: transform 950ms var(--ease-editorial);
+}
+
+.motion-image-reveal.is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.motion-image-reveal.is-visible img {
+  transform: scale(1);
+}
+
+/* Unified arrow micro-interaction on buttons */
+.sk-btn .link-arrow {
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sk-btn:hover:not(:disabled):not([aria-disabled="true"]) .link-arrow {
+    transform: translate3d(0.15em, -0.15em, 0);
+  }
+}
+
+/* Offscreen / hidden-tab pause utility */
+.sk-ambient-paused,
+.sk-ambient-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Interactive micro-motions */
+.motion-lift {
+  transition:
+    transform var(--duration-base) var(--ease-editorial),
+    box-shadow var(--duration-base) var(--ease-editorial),
+    border-color var(--duration-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-lift:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: var(--shadow-print);
+  }
+}
+
+.motion-img-zoom img {
+  transition: transform var(--duration-editorial) var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-img-zoom:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* Subtle CSS-only parallax offset hook (--parallax-y updated via rAF helper) */
+.motion-parallax {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+/* Smooth grid-row accordion expansion */
+.motion-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-base) var(--ease-editorial);
+}
+.motion-accordion-panel > div { overflow: hidden; }
+.motion-accordion-panel[data-open="true"] { grid-template-rows: 1fr; }
+
+/* Print safety: reveal all content unconditionally */
+@media print {
+  .motion-page,
+  .motion-fade,
+  .motion-rise,
+  .motion-curtain,
+  .motion-text-line,
+  .motion-image-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+}
+
+/* Respect user motion preferences universally */
+@media (prefers-reduced-motion: reduce) {
+  .motion-page,
+  .motion-fade,
+  .motion-rise,
+  .motion-curtain,
+  .motion-text-line,
+  .motion-image-reveal,
+  .motion-image-reveal img,
+  .motion-lift,
+  .motion-img-zoom img,
+  .motion-parallax,
+  .motion-accordion-panel,
+  .sk-btn .link-arrow {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
+  }
+}

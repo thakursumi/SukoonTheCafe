@@ -1,0 +1,6 @@
+# Sukoon The Cafe — Local SEO Report (Phase 10)
+
+- **Unique Metadata per Branch ([routeMeta.ts](file:///Users/sumitthakur/Documents/SukoonTheCafe/src/seo/routeMeta.ts)):** Dynamic `<title>`, `meta[name="description"]`, canonical URL, `og:title`, `og:description`, `og:url`, `og:image` (`/media/og-sukoon.jpg`), and Twitter tags for `/locate-us/kanker/`, `/locate-us/raipur/`, `/locate-us/bhilai/`, and `/locate-us/jagdalpur/`.
+- **Dynamic `CafeOrCoffeeShop` JSON-LD ([SeoHead.tsx](file:///Users/sumitthakur/Documents/SukoonTheCafe/src/seo/SeoHead.tsx)):** Injects verified `name`, `url`, `hasMenu`, `hasMap`, `sameAs` (`@sukoonthecafeindia`), `address` (`addressLocality`, `addressRegion: Chhattisgarh`, `addressCountry: IN`), and `geo` (`latitude`, `longitude`). Conditionally includes `streetAddress`, `telephone`, and `openingHours` **only** once owner-verified. Zero fabricated ratings/review schema! Removes branch JSON-LD cleanly when navigating off branch routes.
+- **Sitemap ([sitemap.xml](file:///Users/sumitthakur/Documents/SukoonTheCafe/public/sitemap.xml)):** Added all 4 branch URLs (verified present in `dist/sitemap.xml`). Total indexed URLs: **10**.
+- **SPA Note:** Per-route static prerendering remains queued for Phase 12 so non-JS crawlers receive branch-specific `<head>` and JSON-LD directly in raw HTML.

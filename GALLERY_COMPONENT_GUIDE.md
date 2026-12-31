@@ -1,0 +1,5 @@
+# Sukoon The Cafe — Gallery Component Guide (Phase 09)
+
+- **`GalleryCard` ([GalleryPage.tsx](file:///Users/sumitthakur/Documents/SukoonTheCafe/src/pages/GalleryPage.tsx)):** Semantic `<figure>` + keyboard-accessible `<button>` trigger, responsive `<picture>` (`avifSrcSet` / `avifSrc` / `webpSrcSet` / `<img>` fallback), reserved aspect-ratio frame (zero CLS), subtle loading fade, `onError` fallback text frame, persistent touch-friendly `↗` expand circle, provenance badge (`Authentic Sukoon`, `Studio visual`, `Editorial art`), and clear caption.
+- **`GalleryLightbox` ([GalleryLightbox.tsx](file:///Users/sumitthakur/Documents/SukoonTheCafe/src/components/gallery/GalleryLightbox.tsx)):** Native `<dialog>` (`showModal()`) fullscreen dark espresso viewer with `Prev`/`Next`, touch swipe (`≥48px`), `1×`/`1.75×` zoom (button, click, `z` key), `ArrowLeft`/`ArrowRight`/`Escape`, `aria-live` counter (`01 / 12`), loading/error states, body scroll lock, and clean trigger focus restoration.
+- **Sticky Filter Bar (`.gal-filter-bar`):** Flush horizontal scroll strip with category item counts and URL `?category=` sync.
